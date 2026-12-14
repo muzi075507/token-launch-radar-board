@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dish"></span><div>
+    <h1>Token Launch Radar</h1>
+    <p id="subtitle">Pre-token protocols ranked by implied launch value</p>
+  </div></div>
+  <div class="stats" id="stats"></div>
+</header>
+<section class="model">
+  <strong>The model:</strong> implied value = TVL × category multiple × 7-day momentum ×
+  seasoning (months listed with no token, capped) × chain reach. Protocols that already
+  record a token stay on the board for context, discounted and flagged — the top of the
+  board belongs to protocols whose token does not exist yet. Snapshot data: DefiLlama,
+  fetched once and sealed; figures are estimates, not promises.
+</section>
+<section class="controls">
+  <input id="q" type="search" placeholder="Search protocol, category, chain…">
+  <select id="cat"><option value="">All categories</option></select>
+  <label class="toggle"><input type="checkbox" id="preOnly" checked> Pre-token only</label>
+  <label class="toggle"><input type="checkbox" id="watchOnly"> Watchlist only</label>
+  <select id="sort">
+    <option value="rank">Sort: implied value</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="change">Sort: 7d change</option>
+  </select>
+</section>
+<main>
+  <div class="board-wrap">
+    <table id="board">
+      <thead><tr><th>#</th><th>Protocol</th><th>Category</th><th>Implied value</th><th>TVL</th><th>7d</th><th>Chains</th><th>Status</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="empty" hidden>No protocols match that filter.</p>
+  </div>
+  <aside id="detail"><p class="hint">Select a protocol to see its farm plan.</p></aside>
+</main>
+<footer>Built for the make.fun token launch radar bounty. Implied values are a model, not financial advice.</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
