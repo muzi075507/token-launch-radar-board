@@ -25,7 +25,7 @@ const MULTIPLES: Record<string, number> = {
   'Oracle': 0.75, 'Insurance': 0.4, 'Launchpad': 0.8, 'Social': 0.6,
   'CEX': 0.04, 'Risk Curators': 0.45, 'Indexes': 0.3, 'Staking Pool': 0.25,
 };
-const DEFAULT_MULTIPLE = 0.5;
+const DEFAULT_MULTIPLE = 0.5; // unknown categories price mid-pack
 
 export function hasToken(p: Protocol): boolean {
   return p.gecko_id !== null || p.symbol !== null;
